@@ -1,0 +1,58 @@
+body {
+  font-family:
+    system-ui,
+    -apple-system,
+    BlinkMacSystemFont,
+    Noto Sans KR,
+    sans-serif;
+  color: var(--foreground);
+}
+
+:root {
+  --foreground: #25231f;
+
+  --blue-50: #e5eff7;
+  --blue-200: #26b5bf;
+  --blue-300: #33afe9;
+  --blue-400: #386da1;
+  --blue-500: #3c5980;
+  --blue-600: #0f4e8a;
+
+  --pink-300: #fb2888;
+  --pink-400: #dd2483;
+}
+
+a:-webkit-any-link {
+  text-decoration: none;
+  color: #25231f;
+}
+
+body,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+p,
+span,
+a,
+li,
+ul,
+ol,
+div,
+form,
+input,
+textarea,
+button {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+input,
+button {
+  border: none;
+  background-color: transparent;
+  outline: none;
+}
