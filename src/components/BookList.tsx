@@ -1,7 +1,7 @@
 import { useAPI } from "../api/useApi";
 import Loading from "./common/Loading";
 import { getBookList } from "../api/bookApi";
-import type { Book } from "../types/book";
+import type { Book } from "../types/Book";
 import { Link } from "react-router-dom";
 
 export default function BookList({
@@ -43,7 +43,7 @@ export default function BookList({
               </Link>
               <p className="book-author">{book.author}</p>
               <div className="book-info">
-                <p className="book-pubdate">{formatPubDate(book.pubDate)}</p>
+                <p className="book-pubDate">{formatPubDate(book.pubDate)}</p>
                 <div className="book-price-container">
                   <p className="book-price">
                     {book.priceSales.toLocaleString()}원

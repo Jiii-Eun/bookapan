@@ -240,7 +240,7 @@
 }
 
 .book-title {
-  font-size: 1rem;
+  font-size: 1.1rem;
   display: -webkit-box;
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 2;
@@ -256,8 +256,8 @@
 }
 
 .book-author {
-  font-size: 0.78rem;
-  color: #666;
+  font-size: 0.96rem;
+  color: var(--gray-400);
 }
 
 .best-seller {
@@ -345,7 +345,7 @@
 .book-pubDate {
   display: flex;
   justify-content: flex-end;
-  font-size: 0.8rem;
+  font-size: 0.88rem;
 }
 
 .book-price-container {
@@ -355,7 +355,9 @@
 }
 
 .book-price {
+  font-size: 1rem;
   color: var(--pink-300);
+  font-weight: 600;
 }
 
 .book-price-discount {
