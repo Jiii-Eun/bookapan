@@ -1,7 +1,6 @@
 import { Routes, Route } from "react-router-dom";
 import "./App.css";
 import Home from "./page/Home.tsx";
-import AuthLayout from "./components/layout/AuthLayout.tsx";
 import Header from "./components/layout/Header.tsx";
 import Footer from "./components/layout/Footer.tsx";
 import Login from "./page/Login.tsx";
@@ -9,7 +8,13 @@ import Register from "./page/Register.tsx";
 import NotFound from "./components/NotFound.tsx";
 import BooksLayout from "./components/layout/BooksLayout.tsx";
 import AllBooks from "./page/AllBooks.tsx";
-import BookDetails from "./page/BookDetails.tsx";
+import { useState } from "react";
+import PrivateRoute from "./components/common/PrivateRoute.tsx";
+import AuthLayout from "./components/layout/AuthLayout.tsx";
+import Domestic from "./page/Domestic.tsx";
+import Overseas from "./page/Overseas.tsx";
+import EBook from "./page/EBook.tsx";
+import Music from "./page/Music.tsx";
 
 // 알라딘 API
 // 상품 검색: aladin.co.kr/ttb/api/ItemSearch.aspx
@@ -45,22 +50,29 @@ import BookDetails from "./page/BookDetails.tsx";
 // 4-2-2. "구매 확정" 이후 리뷰 작성 가능,(api에 등록 x, 프로젝트 내 추가 등록) 리뷰작성 - 모달창
 
 function App() {
+  const [auth, setAuth] = useState(false);
+
   return (
     <>
-      <Header />
+      <Header auth={auth} setAuth={setAuth} />
 
       <Routes>
         <Route path="/" element={<Home />} />
 
         <Route element={<AuthLayout />}>
-          <Route path="login" element={<Login />} />
+          <Route path="login" element={<Login setAuth={setAuth} />} />
           <Route path="register" element={<Register />} />
         </Route>
 
         <Route element={<BooksLayout />}>
           <Route path="all-books" element={<AllBooks />} />
-          <Route path="book/:id" element={<BookDetails />} />
+          <Route path="book/:id" element={<PrivateRoute auth={auth} />} />
         </Route>
+
+        <Route path="domestic" element={<Domestic />} />
+        <Route path="overseas" element={<Overseas />} />
+        <Route path="e-book" element={<EBook />} />
+        <Route path="music" element={<Music />} />
 
         <Route path="*" element={<NotFound />} />
       </Routes>

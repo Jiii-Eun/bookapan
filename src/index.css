@@ -10,6 +10,8 @@ body {
 
 :root {
   --foreground: #25231f;
+  --gray-300: #b2b0b0;
+  --gray-400: #555;
 
   --blue-50: #e5eff7;
   --blue-200: #26b5bf;
@@ -22,7 +24,7 @@ body {
   --pink-400: #dd2483;
 }
 
-a:-webkit-any-link {
+a {
   text-decoration: none;
   color: #25231f;
 }
@@ -55,4 +57,12 @@ button {
   border: none;
   background-color: transparent;
   outline: none;
+}
+
+li {
+  list-style: none;
+}
+
+* {
+  box-sizing: border-box;
 }

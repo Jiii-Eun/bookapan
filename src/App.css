@@ -5,43 +5,59 @@
 .logo a {
   display: flex;
   justify-content: center;
-  align-items: center;
+  align-items: flex-end;
 }
 
 .dot {
   color: var(--pink-400);
 }
 
+.max-width {
+  max-width: 1028px;
+  min-width: 1028px;
+  margin: 0 auto;
+}
+
+/*
 .header-container::before {
   content: "";
   flex: 0 0 8%;
 }
+  */
 
 .header-container {
   display: flex;
   align-items: flex-end;
   gap: 1rem;
+  padding: 0 1rem 0 2rem;
+  margin-top: 1rem;
 }
 
+.nav-container-outer,
 .nav-container,
 .nav-list {
   display: flex;
-  gap: 1rem;
+}
+
+.nav-container-outer {
+  width: 100%;
+  background-color: var(--blue-300);
 }
 
 .nav-container {
   width: 100%;
-  background-color: var(--blue-300);
   justify-content: space-between;
   align-items: center;
-  margin-bottom: 1rem;
-  padding: 0.4rem 0 0.2rem;
+  padding: 0.6rem 0.3rem 0.2rem 1rem;
+  background-color: var(--blue-300);
 }
 
+/*
 .nav-list:before {
   content: "";
-  flex: 0 0 4rem;
+  flex: 0 0 2.1rem;
 }
+*/
 
 .nav-list {
   align-items: center;
@@ -50,45 +66,19 @@
 .nav-list,
 .nav-item {
   list-style: none;
-  font-size: 0.6rem;
+  font-size: 0.8rem;
 }
 
 .nav-item a {
+  font-size: 0.8rem;
   color: #fff;
-  padding: 0.2rem 0.3rem 0.3rem;
+  padding: 0.4rem 0.4rem 0.4rem;
 }
 
 .nav-item a.active {
   background-color: #fff;
-  color: var(--foreground);
-}
-
-.search-container {
-  width: 32rem;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  border: 1px solid transparent;
-  background-image:
-    linear-gradient(#fff, #fff),
-    linear-gradient(to right, #3c4aa1 0%, #33afe9 80%);
-  background-origin: border-box;
-  background-clip: padding-box, border-box;
-  border-radius: 10rem;
-  padding: 0.5rem 1rem;
-}
-
-.search-container > * {
-  line-height: 1.5rem;
-}
-
-.search-container input {
-  width: 80%;
-  max-width: 28rem;
-}
-
-.basic-button {
-  cursor: pointer;
+  color: var(--blue-600);
+  font-weight: 600;
 }
 
 .nav-buttons {
@@ -101,12 +91,274 @@
 .nav-buttons span {
   display: flex;
   color: #fff;
-  font-size: 0.6rem;
+  font-size: 1rem;
   text-align: center;
-  line-height: 0.6rem;
+  line-height: 1rem;
 }
 
+/*
 .nav-buttons:after {
   content: "";
   flex: 0 0 0.2rem;
+}
+*/
+
+.search-container {
+  width: 40rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border: 1px solid transparent;
+  background-image:
+    linear-gradient(#fff, #fff),
+    linear-gradient(to right, #3c4aa1 0%, #33afe9 80%);
+  background-origin: border-box;
+  background-clip: padding-box, border-box;
+  border-radius: 10rem;
+  padding: 0.5rem 1rem;
+}
+
+.search-container * {
+  line-height: 1.5rem;
+}
+
+.search-container input {
+  width: 90%;
+  max-width: 40rem;
+}
+
+.search-box {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex: 1;
+}
+
+.basic-button {
+  cursor: pointer;
+}
+
+.search-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.search-icon span {
+  color: var(--blue-300);
+}
+
+.select-box {
+  position: relative;
+  cursor: pointer;
+}
+.select-label {
+  width: 4rem;
+}
+
+.select-list {
+  position: absolute;
+  top: 2.6rem;
+  left: -0.8rem;
+  width: 6rem;
+  background-color: #fff;
+  border: 1px solid var(--blue-600);
+  border-radius: 0.5rem;
+}
+
+.select-item {
+  padding: 0.5rem;
+  cursor: pointer;
+  font-size: 0.8rem;
+  white-space: nowrap;
+}
+
+.select-item:hover {
+  background-color: var(--blue-600);
+  color: #fff;
+}
+
+.select-item:hover:first-of-type {
+  border-radius: 0.4rem 0.4rem 0 0;
+}
+.select-item:hover:last-of-type {
+  border-radius: 0 0 0.4rem 0.4rem;
+}
+
+.book-nav-container {
+  font-weight: 600;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background-color: #fff;
+  display: flex;
+  gap: 1rem;
+  margin: 1.6rem 0;
+  padding: 1rem 1rem;
+  border-bottom: 1px solid var(--foreground);
+}
+
+.book-category-title {
+  font-size: 2rem;
+  font-weight: 600;
+  color: var(--foreground);
+  margin: 1rem 0;
+}
+
+.book-list-container {
+  display: flex;
+  flex-direction: column;
+  scroll-margin-top: 5rem;
+}
+
+.book-list {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 1rem;
+  padding: 0 0.5rem;
+}
+
+.book-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.book-cover {
+  width: 100%;
+}
+
+.cover-link {
+  display: flex;
+  align-items: flex-end;
+  height: 20rem;
+}
+
+.cover-link:hover {
+  transform: scale(1.05);
+  transition: transform 0.3s ease-in-out;
+}
+
+.book-title {
+  font-size: 1rem;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.book-title:hover {
+  text-decoration: underline;
+  transition: text-decoration 0.3s ease-in-out;
+  text-underline-offset: 2px;
+}
+
+.book-author {
+  font-size: 0.78rem;
+  color: #666;
+}
+
+.best-seller {
+  color: var(--pink-300);
+}
+
+.auth-container-outer {
+  min-height: 70vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.auth-container {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  width: 100%;
+  max-width: 22rem;
+}
+
+.auth-title {
+  font-size: 2rem;
+  font-weight: 600;
+}
+
+.auth-form-container {
+  display: flex;
+  gap: 0.6rem;
+}
+.auth-form-input-container {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 16rem;
+}
+.auth-form-button {
+  width: 100%;
+  max-width: 6rem;
+  background-color: var(--pink-400);
+  color: #fff;
+  border-radius: 0.2rem;
+}
+
+.input-container {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.input-container input {
+  font-size: 0.8rem;
+  padding: 0.6rem;
+  border: 1px solid var(--gray-300);
+  margin: 0.2rem 0 0;
+  border-radius: 0.1rem;
+}
+.input-container input:focus {
+  outline: 1px solid var(--blue-300);
+  border-bottom: 1px solid var(--blue-300);
+}
+
+.register-link {
+  text-align: center;
+  font-size: 1rem;
+  color: var(--pink-300);
+  padding: 0.6rem;
+  border: 1px solid var(--gray-300);
+  border-radius: 0.2rem;
+}
+
+.register-link:hover {
+  background-color: var(--pink-300);
+  color: #fff;
+  border: 1px solid var(--pink-300);
+  transition: all 0.1s ease-in-out;
+}
+
+.book-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.book-pubDate {
+  display: flex;
+  justify-content: flex-end;
+  font-size: 0.8rem;
+}
+
+.book-price-container {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.4rem;
+}
+
+.book-price {
+  color: var(--pink-300);
+}
+
+.book-price-discount {
+  color: var(--gray-300);
+  text-decoration: line-through;
 }
