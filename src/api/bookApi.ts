@@ -5,10 +5,12 @@ const API_key = import.meta.env.VITE_ALADIN_API_KEY;
 // searchQuery: 검색어, searchTarget: 검색 대상 (Book:국내도서, Foreign : 외국도서, eBook: 전자책, Music : 음반, All)
 export const getBooks = async (
   searchQuery: string,
-  searchTarget: string = "all",
+  searchTarget: string = "Book",
+  maxResults: number,
+  start: number,
 ) => {
   const response = await fetch(
-    `${API_URL}/ItemSearch.aspx?ttbkey=${API_key}&Query=${searchQuery}&MaxResults=25&start=1&SearchTarget=${searchTarget}&output=JS&Version=20131101`,
+    `${API_URL}/ItemSearch.aspx?ttbkey=${API_key}&Query=${searchQuery}&MaxResults=${maxResults}&start=${start}&SearchTarget=${searchTarget}&output=JS&Version=20131101`,
     {
       method: "GET",
     },
@@ -46,9 +48,9 @@ export const getBookList = async (
 
 // 상품 조회 API
 
-export const getBook = async (itemId: string) => {
+export const getBook = async (itemId: string, cover: string = "Big") => {
   const response = await fetch(
-    `${API_URL}/ItemLookUp.aspx?ttbkey=${API_key}&itemIdType=ISBN13&ItemId=${itemId}&output=js&Version=20131101&OptResult=ebookList,usedList,reviewList,ratingInfo,Toc, Story`,
+    `${API_URL}/ItemLookUp.aspx?ttbkey=${API_key}&ItemId=${itemId}&itemIdType=ItemId&cover=${cover}&output=js&Version=20131101&OptResult=ratingInfo,bestSellerRank`,
     {
       method: "GET",
     },

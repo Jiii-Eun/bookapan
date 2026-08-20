@@ -13,7 +13,14 @@ export default function BookCard({
   return (
     <div className="book-list-container" id={listId}>
       <div className="book-list-title">
-        <h2>{listTitle}</h2>
+        <h2>
+          {listTitle}
+          {listTitle === "신간도서" ? (
+            <span className="new-book-badge">New!</span>
+          ) : (
+            ""
+          )}
+        </h2>
       </div>
 
       <div className="book-list">

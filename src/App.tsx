@@ -1,5 +1,6 @@
 import { Routes, Route } from "react-router-dom";
 import "./App.css";
+import "./Search.css";
 import Home from "./page/Home.tsx";
 import Header from "./components/layout/Header.tsx";
 import Footer from "./components/layout/Footer.tsx";
@@ -15,6 +16,7 @@ import Domestic from "./page/Domestic.tsx";
 import Overseas from "./page/Overseas.tsx";
 import EBook from "./page/EBook.tsx";
 import Music from "./page/Music.tsx";
+import Search from "./page/Search.tsx";
 
 // 알라딘 API
 // 상품 검색: aladin.co.kr/ttb/api/ItemSearch.aspx
@@ -50,7 +52,7 @@ import Music from "./page/Music.tsx";
 // 4-2-2. "구매 확정" 이후 리뷰 작성 가능,(api에 등록 x, 프로젝트 내 추가 등록) 리뷰작성 - 모달창
 
 function App() {
-  const [auth, setAuth] = useState(false);
+  const [auth, setAuth] = useState(true);
 
   return (
     <>
@@ -63,6 +65,8 @@ function App() {
           <Route path="login" element={<Login setAuth={setAuth} />} />
           <Route path="register" element={<Register />} />
         </Route>
+
+        <Route path="search" element={<Search />} />
 
         <Route element={<BooksLayout />}>
           <Route path="all-books" element={<AllBooks />} />

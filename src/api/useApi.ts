@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useEffect } from "react";
 
-export function useAPI<T>(fetcher: () => Promise<T>) {
+export function useAPI<T>(fetcher: () => Promise<T>, deps: unknown[] = []) {
   const [data, setData] = useState<T | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<Error | null>(null);
@@ -24,7 +24,7 @@ export function useAPI<T>(fetcher: () => Promise<T>) {
     return () => {
       cancelled = true;
     };
-  }, []);
+  }, deps);
 
   return { data, loading, error };
 }

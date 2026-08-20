@@ -1,16 +1,29 @@
 import { useState } from "react";
 import Button from "./common/Button";
+import { useNavigate } from "react-router-dom";
 
 export default function Search() {
   const searchType = [
-    { value: "all", label: "통합검색" },
-    { value: "title", label: "국내도서" },
-    { value: "author", label: "해외도서" },
-    { value: "publisher", label: "e-book" },
-    { value: "music", label: "음반" },
+    { value: "All", label: "통합검색" },
+    { value: "Book", label: "국내도서" },
+    { value: "Foreign", label: "해외도서" },
+    { value: "eBook", label: "e-book" },
+    { value: "Music", label: "음반" },
   ];
+
+  const navigate = useNavigate();
+
   const [selectedSearchType, setSelectedSearchType] = useState(searchType[0]);
   const [selectBoxOpen, setSelectBoxOpen] = useState(false);
+  const [searchQuery, setSearchQuery] = useState("");
+
+  const onSearch = () => {
+    const q = searchQuery.trim();
+    if (!q) return;
+    navigate(
+      `/search/?q=${encodeURIComponent(q)}&searchTarget=${selectedSearchType.value}`,
+    );
+  };
 
   return (
     <div className="search-container">
@@ -21,7 +34,7 @@ export default function Search() {
         >
           {selectedSearchType.label}
         </Button>
-        {selectBoxOpen && (
+        <div className={`select-list-panel ${selectBoxOpen ? "is-open" : ""}`}>
           <ul className="select-list">
             {searchType.map((type) => (
               <li
@@ -36,11 +49,19 @@ export default function Search() {
               </li>
             ))}
           </ul>
-        )}
+        </div>
       </div>
       <div className="search-box">
-        <input type="text" placeholder="책, 작가를 검색하세요" />
-        <Button className="search-icon">
+        <input
+          type="text"
+          placeholder="책, 작가를 검색하세요"
+          value={searchQuery}
+          onChange={(e) => setSearchQuery(e.target.value)}
+          onKeyDown={(e) => {
+            if (e.key === "Enter") onSearch();
+          }}
+        />
+        <Button className="search-icon" onClick={onSearch}>
           <span className="material-symbols-outlined">search</span>
         </Button>
       </div>

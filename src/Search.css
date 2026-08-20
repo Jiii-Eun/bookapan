@@ -1,0 +1,292 @@
+/* 검색 결과 헤더 */
+
+.search-result-header-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 2rem 0 1.5rem;
+}
+
+.search-result-header {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.search-result-header-title-query {
+  font-size: 1.2rem;
+  color: var(--pink-400);
+  font-weight: 600;
+}
+
+.search-result-header-count-number {
+  font-weight: 600;
+}
+
+.search-result-header-title-result,
+.search-result-header-count-unit {
+  font-size: 0.9rem;
+  color: var(--foreground);
+}
+
+.search-result-header-select-box {
+  border: 1px solid var(--blue-500);
+  border-radius: 0.5rem;
+  padding: 0.5rem 1rem;
+  font-size: 0.9rem;
+  color: var(--foreground);
+  background-color: #fff;
+  transition: all 0.3s ease;
+  width: 5.5rem;
+}
+
+.search-result-header-select-list {
+  left: 0;
+  width: 5.5rem;
+  text-align: center;
+}
+
+.search-result-header-select-item {
+  font-size: 0.9rem;
+}
+
+/* 검색 결과 리스트 */
+.search-result-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.search-result-item {
+  display: flex;
+  gap: 1.25rem;
+  padding: 1.25rem 0;
+  border-bottom: 1px solid var(--gray-300);
+  align-items: flex-start;
+}
+
+.search-result-item:last-of-type {
+  border-bottom: none;
+}
+
+.search-result-cover {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex: 0 0 6.5rem;
+  gap: 0.4rem;
+}
+
+.search-result-cover-link img {
+  width: 6.5rem;
+  height: auto;
+  object-fit: cover;
+  box-shadow: 0.15rem 0.15rem 0.4rem rgba(0, 0, 0, 0.18);
+}
+
+.search-result-preview {
+  display: flex;
+  align-items: center;
+  gap: 0.15rem;
+  font-size: 0.75rem;
+  color: var(--gray-400);
+}
+
+.search-result-preview .material-symbols-outlined {
+  font-size: 0.95rem;
+}
+
+.search-result-preview:hover {
+  color: var(--blue-600);
+}
+
+.search-result-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  min-width: 0;
+  flex: 1;
+  padding-top: 0.15rem;
+}
+
+.search-result-title-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.35rem;
+  line-height: 1.45;
+}
+
+.search-result-mall {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--foreground);
+}
+
+.search-result-title {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--foreground);
+}
+
+.search-result-title:hover {
+  color: var(--pink-400);
+  text-decoration: underline;
+}
+
+.search-result-title-bar {
+  color: var(--gray-300);
+  font-weight: 400;
+}
+
+.search-result-title-sub {
+  font-size: 0.95rem;
+  color: var(--gray-400);
+  font-weight: 400;
+}
+
+.search-result-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  font-size: 0.85rem;
+  color: var(--gray-400);
+}
+
+.search-result-price {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.35rem;
+}
+
+.search-result-price-standard {
+  font-size: 0.85rem;
+  color: var(--gray-300);
+  text-decoration: line-through;
+}
+
+.search-result-price-arrow {
+  font-size: 0.85rem;
+  color: var(--gray-300);
+}
+
+.search-result-price-sales {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--pink-300);
+}
+
+.search-result-discount,
+.search-result-mileage {
+  font-size: 0.8rem;
+  color: var(--gray-400);
+}
+
+.search-result-sales-point {
+  font-size: 0.8rem;
+  color: var(--gray-400);
+}
+
+@media (max-width: 768px) {
+  .search-result-header-container {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.75rem;
+    margin: 1.25rem 0 1rem;
+  }
+
+  .search-result-item {
+    flex-direction: column;
+    align-items: center;
+    gap: 0.85rem;
+    padding: 1.25rem 0;
+    text-align: center;
+  }
+
+  .search-result-cover {
+    flex-basis: auto;
+  }
+
+  .search-result-cover-link img {
+    width: min(10rem, 55%);
+  }
+
+  .search-result-info {
+    width: 100%;
+    align-items: center;
+  }
+
+  .search-result-title-row,
+  .search-result-meta,
+  .search-result-price {
+    justify-content: center;
+  }
+
+  .search-result-title {
+    font-size: 1rem;
+  }
+
+  .search-result-pagination {
+    gap: 0.3rem;
+    padding: 1rem 0 2rem;
+  }
+
+  .search-result-pagination-button {
+    width: 2.2rem;
+    height: 2.2rem;
+    padding: 0;
+    font-size: 0.8rem;
+  }
+}
+
+@media (hover: none) {
+  .search-result-pagination-button:hover:not(:disabled) {
+    background-color: transparent;
+    color: inherit;
+  }
+
+  .search-result-pagination-button.active:hover {
+    background-color: var(--blue-600);
+    color: #fff;
+  }
+}
+
+/* 검색 결과 페이지 네비게이션 */
+.search-result-pagination {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.search-result-pagination-button {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border: 1px solid var(--gray-300);
+  border-radius: 0.5rem;
+  padding: 0.5rem 1rem;
+  font-size: 0.9rem;
+}
+
+.search-result-pagination-button:disabled {
+  border-color: var(--gray-300);
+  cursor: not-allowed;
+}
+
+.search-result-pagination-button.active {
+  background-color: var(--blue-600);
+  border-color: var(--blue-600);
+  color: #fff;
+}
+
+.search-result-pagination-button:hover:not(:disabled) {
+  background-color: var(--blue-400);
+  color: #fff;
+}
+
+.material-symbols-outlined {
+  display: flex;
+}
