@@ -229,11 +229,28 @@
 
 .book-list-title h2 {
   position: relative;
+  padding: 1rem 0;
+}
+
+.book-list-title h2::before {
+  content: "";
+  width: 14rem;
+  height: 3px;
+  background-image: linear-gradient(
+    to right,
+    var(--blue-200) 0%,
+    var(--pink-400) 80%
+  );
+
+  position: absolute;
+  top: 3.4rem;
+  left: 0;
+  border-radius: 0.5rem;
 }
 
 .new-book-badge {
   position: absolute;
-  top: 0.3rem;
+  top: 0.9rem;
   left: 6.2rem;
   font-size: 1rem;
   margin-left: 0.5rem;
@@ -262,7 +279,7 @@
   display: grid;
   grid-template-columns: repeat(5, 1fr);
   gap: 1rem;
-  padding: 0 0.5rem;
+  padding: 0 0.5rem 1rem;
 }
 
 .book-card {
@@ -730,6 +747,10 @@
     display: block;
   }
 
+  .book-list-title h2 {
+    padding-bottom: 1.5rem;
+  }
+
   .book-list {
     grid-template-columns: 1fr;
     gap: 1.5rem;
@@ -741,7 +762,6 @@
     text-align: center;
     gap: 0.6rem;
     padding-bottom: 1.25rem;
-    border-bottom: 1px solid var(--gray-300);
   }
 
   .cover-link {
