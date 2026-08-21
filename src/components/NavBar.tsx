@@ -59,10 +59,7 @@ export default function NavBar({
   return (
     <nav className="nav-container-outer">
       <div className="nav-container max-width">
-        <Button
-          className="nav-menu-button"
-          onClick={() => setMenuOpen(true)}
-        >
+        <Button className="nav-menu-button" onClick={() => setMenuOpen(true)}>
           <span className="material-symbols-outlined">menu</span>
         </Button>
         <ul className="nav-list">

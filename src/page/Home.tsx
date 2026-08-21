@@ -32,10 +32,23 @@ export default function Home() {
   };
 
   const navItems = [
-    { label: "신간도서⭐", to: "#new-books" },
-    { label: "베스트셀러🏆", to: "#best-sellers", className: "best-seller" },
-    { label: "주목할 만한 신간🔥", to: "#new-special" },
-    { label: "편집자 추천💡", to: "#editor-choice" },
+    { label: "신간도서⭐", mobileLabel: "신간⭐", to: "#new-books" },
+    {
+      label: "베스트셀러🏆",
+      mobileLabel: "베스트🏆",
+      to: "#best-sellers",
+      className: "best-seller",
+    },
+    {
+      label: "주목할 만한 신간🔥",
+      mobileLabel: "주목🔥",
+      to: "#new-special",
+    },
+    {
+      label: "편집자 추천💡",
+      mobileLabel: "편집자💡",
+      to: "#editor-choice",
+    },
   ];
 
   return (
@@ -57,7 +70,8 @@ export default function Home() {
                     `${isActive ? "active" : ""} ${item.className ? ` ${item.className}` : ""}`
                   }
                 >
-                  {item.label}
+                  <div className="desktop-label">{item.label}</div>
+                  <div className="mobile-label">{item.mobileLabel}</div>
                 </NavLink>
               ))}
             </nav>

@@ -216,6 +216,10 @@
   border-bottom: 1px solid var(--foreground);
 }
 
+.mobile-label {
+  display: none;
+}
+
 .book-category-title {
   font-size: 2rem;
   font-weight: 600;
@@ -709,7 +713,7 @@
   }
 
   .book-nav-container {
-    top: 2.84rem;
+    top: 2.8rem;
     background-color: #fff;
     overflow-x: auto;
     flex-wrap: nowrap;
@@ -717,6 +721,13 @@
     margin: 0.75rem 0;
     padding: 0.75rem 0;
     -webkit-overflow-scrolling: touch;
+  }
+
+  .desktop-label {
+    display: none;
+  }
+  .mobile-label {
+    display: block;
   }
 
   .book-list {
